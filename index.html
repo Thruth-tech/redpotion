@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Craft Your Potion — RedPotion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Azeret+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="potion-styles.css">
+</head>
+<body>
+
+<main class="stage" id="stage">
+  <header class="top">
+    <div class="brand"><div class="mark"></div>RedPotion</div>
+    <a class="skip" href="landing.html" id="skip">Skip →</a>
+  </header>
+
+  <section class="center">
+    <!-- LEFT: APR -->
+    <div class="side-stat">
+      <div class="lbl">Estimated APR</div>
+      <div class="apr-bar"><div class="fill" id="apr-fill"></div></div>
+      <div class="apr-val" id="apr-val">0.00%</div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="center-col">
+      <h1 class="title" id="title">Craft Your <span class="red">Potion</span></h1>
+      <p class="subtitle"><span id="step-num">Step 01</span> · Click or drag <span class="step" id="left-count">3</span> yield sources into the flask</p>
+
+      <div class="potion-wrap" id="potion-wrap">
+        <svg id="potion-svg" viewBox="0 0 400 600" aria-label="Potion flask">
+          <defs>
+            <!-- glass body -->
+            <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%"  stop-color="rgba(255,255,255,.20)"/>
+              <stop offset="50%" stop-color="rgba(255,255,255,.06)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,.02)"/>
+            </linearGradient>
+            <linearGradient id="glassEdge" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%"  stop-color="rgba(255,255,255,.55)"/>
+              <stop offset="14%" stop-color="rgba(255,255,255,.06)"/>
+              <stop offset="86%" stop-color="rgba(255,255,255,0)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,.4)"/>
+            </linearGradient>
+            <!-- liquid -->
+            <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop id="liq-stop-1" offset="0%"  stop-color="#ff9a8d"/>
+              <stop id="liq-stop-2" offset="55%" stop-color="#ff4d4d"/>
+              <stop id="liq-stop-3" offset="100%" stop-color="#5b1009"/>
+            </linearGradient>
+            <linearGradient id="liquidGradBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"  stop-color="#ff7a6e" stop-opacity=".5"/>
+              <stop offset="100%" stop-color="#3a0805" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="meniscusGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"  stop-color="#ffd0c4" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#ffe5da" stop-opacity=".75"/>
+              <stop offset="100%" stop-color="#ffd0c4" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="causticGrad" cx="50%" cy="92%" r="55%">
+              <stop offset="0%"  stop-color="#ffb09e" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#ff4d4d" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="specHL" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%"  stop-color="rgba(255,255,255,.0)"/>
+              <stop offset="20%" stop-color="rgba(255,255,255,.45)"/>
+              <stop offset="35%" stop-color="rgba(255,255,255,.0)"/>
+            </linearGradient>
+            <radialGradient id="bottomShade" cx="50%" cy="80%" r="50%">
+              <stop offset="55%" stop-color="rgba(0,0,0,0)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,.65)"/>
+            </radialGradient>
+
+            <!-- flask body path used as clip + outline -->
+            <!-- shape: round bottle with thin neck -->
+            <clipPath id="flaskClip">
+              <path d="
+                M 165 90
+                L 165 200
+                C 165 215 100 245 78 295
+                C 56 345 50 400 80 460
+                C 110 520 170 550 200 550
+                C 230 550 290 520 320 460
+                C 350 400 344 345 322 295
+                C 300 245 235 215 235 200
+                L 235 90
+                Z
+              "/>
+            </clipPath>
+          </defs>
+
+          <!-- contact shadow -->
+          <ellipse cx="200" cy="572" rx="130" ry="14" fill="rgba(0,0,0,.55)" filter="blur(4px)"/>
+
+          <!-- inside content -->
+          <g clip-path="url(#flaskClip)">
+            <!-- empty interior darkening -->
+            <rect x="0" y="0" width="400" height="600" fill="rgba(255,77,77,.04)"/>
+            <!-- liquid back wave -->
+            <path id="liquid-back" d="" fill="url(#liquidGradBack)"/>
+            <!-- main liquid -->
+            <path id="liquid-main" d="" fill="url(#liquidGrad)"/>
+            <!-- bottom caustic -->
+            <rect x="0" y="0" width="400" height="600" fill="url(#causticGrad)"/>
+            <!-- meniscus highlight -->
+            <path id="meniscus-line" d="" fill="url(#meniscusGrad)"/>
+            <!-- glass overlay -->
+            <rect x="0" y="0" width="400" height="600" fill="url(#glassGrad)" opacity=".7"/>
+            <!-- bottom shade for depth -->
+            <rect x="0" y="0" width="400" height="600" fill="url(#bottomShade)"/>
+          </g>
+
+          <!-- glass outline (on top, no clip) -->
+          <path
+            d="M 165 90 L 165 200 C 165 215 100 245 78 295 C 56 345 50 400 80 460 C 110 520 170 550 200 550 C 230 550 290 520 320 460 C 350 400 344 345 322 295 C 300 245 235 215 235 200 L 235 90"
+            fill="none" stroke="url(#glassEdge)" stroke-width="2" stroke-linejoin="round"/>
+
+          <!-- neck stripes (rim) -->
+          <rect x="158" y="76" width="84" height="14" rx="3" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.18)"/>
+          <rect x="158" y="62" width="84" height="14" rx="3" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.14)"/>
+
+          <!-- specular highlights on bowl -->
+          <ellipse cx="115" cy="370" rx="8" ry="56" fill="rgba(255,255,255,.32)" transform="rotate(-15 115 370)" clip-path="url(#flaskClip)"/>
+          <ellipse cx="290" cy="320" rx="4" ry="38" fill="rgba(255,255,255,.18)" transform="rotate(20 290 320)" clip-path="url(#flaskClip)"/>
+
+          <!-- top rim ellipses -->
+          <ellipse cx="200" cy="62" rx="42" ry="6" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+          <ellipse cx="200" cy="62" rx="36" ry="3" fill="rgba(0,0,0,.4)"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- RIGHT: risk -->
+    <div class="side-stat">
+      <div class="lbl">Risk Score</div>
+      <div class="risk-dots" id="risk-dots">
+        <div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div>
+      </div>
+      <div class="risk-val" id="risk-val">—</div>
+    </div>
+  </section>
+
+  <!-- TRAY -->
+  <div class="tray" id="tray"></div>
+</main>
+
+<script src="potion-app.js"></script>
+</body>
+</html>
